@@ -1,0 +1,8 @@
+# Dependabot checks every week for new versions of the actions used in .github/workflows/ and opens a pull
+# request for each one. CI runs on that pull request like on any other: merge it when it's green.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -15,7 +15,7 @@ jobs:
     # tests load
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: shellcheck
         run: shellcheck scripts/*.sh package/*.sh
       - uses: hashicorp/setup-terraform@v4
@@ -24,7 +24,7 @@ jobs:
           terraform -chdir=infra/gcp fmt -check -diff
           terraform -chdir=infra/gcp init -input=false -backend=false
           terraform -chdir=infra/gcp validate
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: tests load
